@@ -468,4 +468,10 @@
     <data name="DefaultProfileCannotBeDeleted" xml:space="preserve">
         <value>The default Output Profile cannot be deleted</value>
     </data>
+  <data name="IgnoreRepeatedClipTriggers" xml:space="preserve">
+    <value>Ignore presses while the same clip is playing or queued</value>
+  </data>
+  <data name="IgnoreRepeatedClipTriggersTooltip" xml:space="preserve">
+    <value>Let the current clip finish without starting another copy. Stop audio when retriggered takes priority. The Stop button and hotkey still work.</value>
+  </data>
 </root>
