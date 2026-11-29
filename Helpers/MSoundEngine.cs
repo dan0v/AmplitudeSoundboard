@@ -105,6 +105,58 @@ namespace Amplitude.Helpers
         public const int SAMPLE_RATE = 44100;
 
         private readonly object bass_lock = new();
+#if MacOS
+        private readonly Dictionary<string, string> deviceUids = new();
+        private readonly HashSet<string> usedOutputs = new();
+
+        internal string DeviceSnapshot()
+        {
+            lock (bass_lock)
+            {
+                var devices = new List<string>();
+                for (int i = 1; Bass.GetDeviceInfo(i, out var info); i++)
+                    devices.Add($"{i}:{info.Driver}:{info.Name}:{info.IsEnabled}:{info.IsDefault}");
+                return string.Join("\n", devices);
+            }
+        }
+
+        // The playback path uses the same lock: a trigger waits for recovery
+        // instead of being discarded. Only outputs actually used are reopened.
+        internal bool? RecoverOutputs()
+        {
+            lock (bass_lock)
+            {
+                lock (currentlyPlayingLock)
+                {
+                    if (CurrentlyPlaying.Any()) return null;
+                }
+                if (usedOutputs.Count == 0) return true;
+                lock (streamsToFreeLock) _streamsToFree.Clear();
+                var initialized = new List<int>();
+                for (int i = 1; Bass.GetDeviceInfo(i, out var info); i++)
+                    if (info.IsInitialized) initialized.Add(i);
+                foreach (int id in initialized)
+                {
+                    Bass.CurrentDevice = id;
+                    if (Bass.CurrentDevice == id) Bass.Free();
+                }
+                bool ready = true;
+                foreach (string name in usedOutputs)
+                {
+                    var id = GetOutputPlayerByName(name);
+                    if (!id.HasValue || !EnsureOutput(id.Value)) ready = false;
+                }
+                return ready;
+            }
+        }
+
+        private static bool EnsureOutput(int id)
+        {
+            if (!Bass.Init(id, SAMPLE_RATE) && Bass.LastError != Errors.Already) return false;
+            Bass.CurrentDevice = id;
+            return Bass.CurrentDevice == id && Bass.Start();
+        }
+#endif
 
 
         public List<string> OutputDeviceListWithoutGlobal
@@ -143,6 +195,30 @@ namespace Amplitude.Helpers
                 return 1;
             }
 
+#if MacOS
+            lock (bass_lock)
+            {
+                var candidates = new List<(int Id, DeviceInfo Info)>();
+                for (int n = 1; Bass.GetDeviceInfo(n, out var info); n++)
+                {
+                    if (info.IsEnabled) candidates.Add((n, info));
+                }
+                if (deviceUids.TryGetValue(playerDeviceName, out var uid))
+                {
+                    var known = candidates.FirstOrDefault(d => d.Info.Driver == uid);
+                    if (known.Id != 0) return known.Id;
+                    // A disconnected saved endpoint must not resolve to an
+                    // unrelated device that happens to have the same name.
+                    return null;
+                }
+                var match = candidates.FirstOrDefault(d => d.Info.Name == playerDeviceName);
+                if (match.Id != 0)
+                {
+                    if (!string.IsNullOrEmpty(match.Info.Driver)) deviceUids[playerDeviceName] = match.Info.Driver;
+                    return match.Id;
+                }
+            }
+#else
             if (OutputDeviceListWithoutGlobal.Contains(playerDeviceName))
             {
                 for (int n = 0; n < Bass.DeviceCount; n++)
@@ -154,6 +230,7 @@ namespace Amplitude.Helpers
                     }
                 }
             }
+#endif
             return null;
         }
 
@@ -245,7 +322,11 @@ namespace Amplitude.Helpers
             lock (bass_lock)
             {
                 // Init device
+#if MacOS
+                if (EnsureOutput(devId.Value))
+#else
                 if (Bass.Init(devId.Value, SAMPLE_RATE) || Bass.LastError == Errors.Already)
+#endif
                 {
                     Bass.CurrentDevice = devId.Value;
                     int mixer = BassMix.CreateMixerStream(SAMPLE_RATE, 2, BassFlags.Default);
@@ -260,6 +341,9 @@ namespace Amplitude.Helpers
                         // Track active streams so they can be stopped
                         try
                         {
+#if MacOS
+                            usedOutputs.Add(playerDeviceName);
+#endif
                             var len = Bass.ChannelGetLength(stream, PositionFlags.Bytes);
                             double length = Bass.ChannelBytes2Seconds(stream, len);
                             PlayingClip track = new(
