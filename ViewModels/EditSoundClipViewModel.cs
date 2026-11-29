@@ -33,6 +33,16 @@ namespace Amplitude.ViewModels
         private SoundClip _model;
         public SoundClip Model => _model;
 
+        public int RepeatTriggerMode
+        {
+            get => Model.IgnoreRepeatedClipTriggers switch { true => 1, false => 2, null => 0 };
+            set
+            {
+                Model.IgnoreRepeatedClipTriggers = value switch { 1 => true, 2 => false, _ => null };
+                OnPropertyChanged();
+            }
+        }
+
         private (int row, int col)? addToGridCell = null;
 
         public bool CanSave => HasNameField && !WaitingForHotkey;

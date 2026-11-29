@@ -132,6 +132,14 @@
                     </Panel>
                   </Button>
                 </Grid>
+                <StackPanel Margin="5" ToolTip.Tip="{i18n:Localize ClipRepeatTriggerTooltip}">
+                  <Label Content="{i18n:Localize ClipRepeatTriggerLabel}" HorizontalAlignment="Center"/>
+                  <ComboBox SelectedIndex="{Binding RepeatTriggerMode}" HorizontalAlignment="Stretch">
+                    <ComboBoxItem Content="{i18n:Localize UseGlobalRepeatSetting}"/>
+                    <ComboBoxItem Content="{i18n:Localize IgnoreClipRepeatPresses}"/>
+                    <ComboBoxItem Content="{i18n:Localize AllowClipRepeatPresses}"/>
+                  </ComboBox>
+                </StackPanel>
                 <Grid ColumnDefinitions="*,Auto" HorizontalAlignment="Center">
                   <TextBlock Grid.Column="0" VerticalAlignment="Center" Margin="5,0,5,0" HorizontalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{i18n:Localize LoopClipLabel}" ToolTip.Tip="{i18n:Localize LoopClipTooltip}" ></TextBlock>
                   <CheckBox Grid.Column="1" Cursor="Hand" HorizontalAlignment="Center" Margin="5,0,5,0" VerticalAlignment="Center" ToolTip.Tip="{i18n:Localize LoopClipTooltip}" IsChecked="{Binding Model.LoopClip}"/>

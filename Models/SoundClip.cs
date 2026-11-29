@@ -133,6 +133,21 @@ namespace Amplitude.Models
             }
         }
 
+        private bool? _ignoreRepeatedClipTriggers;
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public bool? IgnoreRepeatedClipTriggers
+        {
+            get => _ignoreRepeatedClipTriggers;
+            set
+            {
+                if (value != _ignoreRepeatedClipTriggers)
+                {
+                    _ignoreRepeatedClipTriggers = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
         private bool _loopClip = false;
         public bool LoopClip
         {

@@ -218,7 +218,7 @@ namespace Amplitude.Helpers
                     StopAndRemoveFromQueue(tempId);
                     return;
                 }
-                if (ConfigManager.Config.IgnoreRepeatedClipTriggers)
+                if (source.IgnoreRepeatedClipTriggers ?? ConfigManager.Config.IgnoreRepeatedClipTriggers)
                 {
                     return;
                 }

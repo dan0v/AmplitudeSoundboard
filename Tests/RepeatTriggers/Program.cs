@@ -50,5 +50,23 @@ try {
     Check(queued.Count == 0, "repeat-to-stop takes precedence when both settings are true");
     config.StopAudioOnRepeatTrigger = false; engine.Play(clip);
     Check(profileReads == 3, "the clip can play again after completion");
+    playing.Add(new PlayingClip("Test", "test", "Output A", 1, 1, false, 0));
+    int previousReads = profileReads;
+    clip.IgnoreRepeatedClipTriggers = false; engine.Play(clip);
+    Check(profileReads == previousReads + 1, "per-clip Allow overrides global protection");
+    config.IgnoreRepeatedClipTriggers = false; clip.IgnoreRepeatedClipTriggers = true;
+    previousReads = profileReads; engine.Play(clip);
+    Check(profileReads == previousReads, "per-clip Ignore overrides the global Allow setting");
+    clip.IgnoreRepeatedClipTriggers = null; engine.Play(clip);
+    Check(profileReads == previousReads + 1, "Use global inherits global Allow");
+    config.IgnoreRepeatedClipTriggers = true; previousReads = profileReads; engine.Play(clip);
+    Check(profileReads == previousReads, "Use global inherits global Ignore");
+    clip.IgnoreRepeatedClipTriggers = false;
+    var restored = io.ConvertObjectsFromJSON<SoundClip>(io.ConvertObjectsToJSON(clip))!;
+    Check(restored.IgnoreRepeatedClipTriggers == false, "per-clip override survives save/load");
+    restored = io.ConvertObjectsFromJSON<SoundClip>("{}")!;
+    Check(restored.IgnoreRepeatedClipTriggers == null, "old clips inherit the global setting");
+    playing.Clear(); queued.Add(clip); config.StopAudioOnRepeatTrigger = true; engine.Play(clip);
+    Check(queued.Count == 0, "repeat-to-stop retains priority over per-clip Allow");
 } finally { File.Delete(path); }
 Console.WriteLine("No audio device was opened.");
