@@ -33,6 +33,7 @@ namespace Amplitude.Localization
         {
             { "English", "en" },
             { "Español", "es" },
+            { "Français", "fr" },
             { "Italiano", "it" },
             { "Magyar", "hu" },
             { "Nederlands", "nl" },

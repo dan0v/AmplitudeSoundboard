@@ -26,9 +26,9 @@
 - Localized versions available ([work in progress](https://github.com/dan0v/AmplitudeSoundboard/issues/7))
   |  |  |  |
   | - | - | - |
-  | English | Español | Italiano |
-  | Magyar | Nederlands | Polski |
-  | Pусский | 简体中文 |  |
+  | English | Español | Français |
+  | Italiano | Magyar | Nederlands | 
+  | Polski | Pусский | 简体中文 | 
 
 ## Installation
 ### Windows *(x64)*
