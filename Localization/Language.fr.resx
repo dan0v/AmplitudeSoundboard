@@ -1,0 +1,462 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<root>
+    <!-- 
+    Microsoft ResX Schema 
+    
+    Version 2.0
+    
+    The primary goals of this format is to allow a simple XML format 
+    that is mostly human readable. The generation and parsing of the 
+    various data types are done through the TypeConverter classes 
+    associated with the data types.
+    
+    Example:
+    
+    ... ado.net/XML headers & schema ...
+    <resheader name="resmimetype">text/microsoft-resx</resheader>
+    <resheader name="version">2.0</resheader>
+    <resheader name="reader">System.Resources.ResXResourceReader, System.Windows.Forms, ...</resheader>
+    <resheader name="writer">System.Resources.ResXResourceWriter, System.Windows.Forms, ...</resheader>
+    <data name="Name1"><value>this is my long string</value><comment>this is a comment</comment></data>
+    <data name="Color1" type="System.Drawing.Color, System.Drawing">Blue</data>
+    <data name="Bitmap1" mimetype="application/x-microsoft.net.object.binary.base64">
+        <value>[base64 mime encoded serialized .NET Framework object]</value>
+    </data>
+    <data name="Icon1" type="System.Drawing.Icon, System.Drawing" mimetype="application/x-microsoft.net.object.bytearray.base64">
+        <value>[base64 mime encoded string representing a byte array form of the .NET Framework object]</value>
+        <comment>This is a comment</comment>
+    </data>
+                
+    There are any number of "resheader" rows that contain simple 
+    name/value pairs.
+    
+    Each data row contains a name, and value. The row also contains a 
+    type or mimetype. Type corresponds to a .NET class that support 
+    text/value conversion through the TypeConverter architecture. 
+    Classes that don't support this are serialized and stored with the 
+    mimetype set.
+    
+    The mimetype is used for serialized objects, and tells the 
+    ResXResourceReader how to depersist the object. This is currently not 
+    extensible. For a given mimetype the value must be set accordingly:
+    
+    Note - application/x-microsoft.net.object.binary.base64 is the format 
+    that the ResXResourceWriter will generate, however the reader can 
+    read any of the formats listed below.
+    
+    mimetype: application/x-microsoft.net.object.binary.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Binary.BinaryFormatter
+            : and then encoded with base64 encoding.
+    
+    mimetype: application/x-microsoft.net.object.soap.base64
+    value   : The object must be serialized with 
+            : System.Runtime.Serialization.Formatters.Soap.SoapFormatter
+            : and then encoded with base64 encoding.
+
+    mimetype: application/x-microsoft.net.object.bytearray.base64
+    value   : The object must be serialized into a byte array 
+            : using a System.ComponentModel.TypeConverter
+            : and then encoded with base64 encoding.
+    -->
+    <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+        <xsd:import namespace="http://www.w3.org/XML/1998/namespace"/>
+        <xsd:element name="root" msdata:IsDataSet="true">
+            <xsd:complexType>
+                <xsd:choice maxOccurs="unbounded">
+                    <xsd:element name="metadata">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0"/>
+                            </xsd:sequence>
+                            <xsd:attribute name="name" use="required" type="xsd:string"/>
+                            <xsd:attribute name="type" type="xsd:string"/>
+                            <xsd:attribute name="mimetype" type="xsd:string"/>
+                            <xsd:attribute ref="xml:space"/>
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="assembly">
+                        <xsd:complexType>
+                            <xsd:attribute name="alias" type="xsd:string"/>
+                            <xsd:attribute name="name" type="xsd:string"/>
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="data">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
+                                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2"/>
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1"/>
+                            <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3"/>
+                            <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4"/>
+                            <xsd:attribute ref="xml:space"/>
+                        </xsd:complexType>
+                    </xsd:element>
+                    <xsd:element name="resheader">
+                        <xsd:complexType>
+                            <xsd:sequence>
+                                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1"/>
+                            </xsd:sequence>
+                            <xsd:attribute name="name" type="xsd:string" use="required"/>
+                        </xsd:complexType>
+                    </xsd:element>
+                </xsd:choice>
+            </xsd:complexType>
+        </xsd:element>
+    </xsd:schema>
+    <resheader name="resmimetype">
+        <value>text/microsoft-resx</value>
+    </resheader>
+    <resheader name="version">
+        <value>2.0</value>
+    </resheader>
+    <resheader name="reader">
+        <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <resheader name="writer">
+        <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+    </resheader>
+    <data name="AboutTitle" xml:space="preserve">
+        <value>À propos</value>
+    </data>
+    <data name="AcceptButton" xml:space="preserve">
+        <value>Accepter</value>
+    </data>
+    <data name="CancelButton" xml:space="preserve">
+        <value>Annuler</value>
+    </data>
+    <data name="ClearTile" xml:space="preserve">
+        <value>Efface la case</value>
+    </data>
+    <data name="ClipAudioFilePathLabel" xml:space="preserve">
+        <value>Chemin d'accès au clip audio</value>
+    </data>
+    <data name="ClipFilePathPlaceholder" xml:space="preserve">
+        <value>Sélectionnez un chemin d'accès</value>
+    </data>
+    <data name="ClipHotkeyLabel" xml:space="preserve">
+        <value>Raccourci clavier</value>
+    </data>
+    <data name="ClipImageFilePathLabel" xml:space="preserve">
+        <value>Chemin d'accès de l'image d'arrière-plan</value>
+    </data>
+    <data name="ClipNameLabel" xml:space="preserve">
+        <value>Nom du clip</value>
+    </data>
+    <data name="ClipNamePlaceholder" xml:space="preserve">
+        <value>Entre un nom</value>
+    </data>
+    <data name="OutputVolumeLabel" xml:space="preserve">
+        <value>Volume de sortie</value>
+    </data>
+    <data name="ColumnsPlaceholder" xml:space="preserve">
+        <value>Colonnes</value>
+    </data>
+    <data name="CopyToClipboard" xml:space="preserve">
+        <value>Copier dans le presse-papiers</value>
+    </data>
+    <data name="DeleteSoundClipButton" xml:space="preserve">
+        <value>Supprimer</value>
+    </data>
+    <data name="DeleteSoundClipConfirmationPrompt" xml:space="preserve">
+        <value>Voulez-vous vraiment supprimer le clip audio {0}?</value>
+    </data>
+    <data name="DeleteSoundClipConfirmationTitle" xml:space="preserve">
+        <value>Confirmer la suppression</value>
+    </data>
+    <data name="DismissWindow" xml:space="preserve">
+        <value>Fermer</value>
+    </data>
+    <data name="EditSoundClipTitle" xml:space="preserve">
+        <value>Édite le clip audio</value>
+    </data>
+    <data name="EditSoundClipTooltip" xml:space="preserve">
+        <value>Édite le clip audio</value>
+    </data>
+    <data name="EmptyTilePrompt" xml:space="preserve">
+        <value>Glisse un clip audio ici pour le lier</value>
+    </data>
+    <data name="ErrorListTitle" xml:space="preserve">
+        <value>Liste des erreurs</value>
+    </data>
+    <data name="FileBadFormatString" xml:space="preserve">
+        <value>Le format du fichier suivant n'est pas reconnu: {0}</value>
+    </data>
+    <data name="FileBrowseAudio" xml:space="preserve">
+        <value>Sélectionnez un fichier audio</value>
+    </data>
+    <data name="FileBrowseImage" xml:space="preserve">
+        <value>Sélectionnez un fichier image</value>
+    </data>
+    <data name="FileMissingString" xml:space="preserve">
+        <value>Le fichier suivant est introuvable: {0}</value>
+    </data>
+    <data name="FilePathPlaceholder" xml:space="preserve">
+        <value>Chemin d'accès…</value>
+    </data>
+    <data name="GlobalSettingsTitle" xml:space="preserve">
+        <value>Paramètres</value>
+    </data>
+    <data name="GridSizeLabel" xml:space="preserve">
+        <value>Dimensions de la grille</value>
+    </data>
+    <data name="GridTileSizeLabel" xml:space="preserve">
+        <value>Taille des cases de la grille</value>
+    </data>
+    <data name="GridTutorial" xml:space="preserve">
+        <value>Copiez un clip audio de la liste et collez-le dans n'importe quelle case avec un clic droit</value>
+    </data>
+    <data name="HeightPlaceholder" xml:space="preserve">
+        <value>Hauteur</value>
+    </data>
+    <data name="HideTutorial" xml:space="preserve">
+        <value>Masquer le tutoriel</value>
+    </data>
+    <data name="HotkeyPlaceholder" xml:space="preserve">
+        <value>Enregistrer un raccourci clavier</value>
+    </data>
+    <data name="LicenseLabel" xml:space="preserve">
+        <value>La licence</value>
+    </data>
+    <data name="MasterVolumeLabel" xml:space="preserve">
+        <value>Master volume</value>
+    </data>
+    <data name="MissingDeviceString" xml:space="preserve">
+        <value>Le périphérique de sortie « {0} » est manquant et ne peut pas être utilisé pour la lecture</value>
+    </data>
+    <data name="NewSoundClip" xml:space="preserve">
+        <value>Nouveau clip audio</value>
+    </data>
+    <data name="NewVersionAvailable" xml:space="preserve">
+        <value>Une nouvelle version est disponible</value>
+    </data>
+    <data name="NewVersionCanBeDownloaded" xml:space="preserve">
+        <value>La version {0} peut être téléchargée depuis la page des versions sur GitHub</value>
+    </data>
+    <data name="NewVersionCanBeInstalled" xml:space="preserve">
+        <value>La version {0} peut être installée maintenant</value>
+    </data>
+    <data name="NoticeLabel" xml:space="preserve">
+        <value>Avis</value>
+    </data>
+    <data name="OutputDeviceLabel" xml:space="preserve">
+        <value>Périphérique de sortie</value>
+    </data>
+    <data name="PasteClip" xml:space="preserve">
+        <value>Collez le clip audio dans la case</value>
+    </data>
+    <data name="PlaySound" xml:space="preserve">
+        <value>Lire l'audio</value>
+    </data>
+    <data name="RowsPlaceholder" xml:space="preserve">
+        <value>Les lignes</value>
+    </data>
+    <data name="SaveButton" xml:space="preserve">
+        <value>Enregistrer</value>
+    </data>
+    <data name="SaveButtonDisabledTooltip" xml:space="preserve">
+        <value>Veuillez entrer un nom pour le clip audio</value>
+    </data>
+    <data name="ShowNameOnGridTile" xml:space="preserve">
+        <value>Afficher le nom dans la grille</value>
+    </data>
+    <data name="SoundClipError" xml:space="preserve">
+        <value>Le clip audio {0} contient des erreurs:\\n{1}</value>
+    </data>
+    <data name="SoundClipListSearch" xml:space="preserve">
+        <value>Rechercher</value>
+    </data>
+    <data name="SoundClipListTitle" xml:space="preserve">
+        <value>Liste des clips audio</value>
+    </data>
+    <data name="StopAllAudio" xml:space="preserve">
+        <value>Couper tout le son</value>
+    </data>
+    <data name="StopAllAudioHotkeyLabel" xml:space="preserve">
+        <value>Raccourci clavier pour couper tout le son</value>
+    </data>
+    <data name="TestSound" xml:space="preserve">
+        <value>Tester audio</value>
+    </data>
+    <data name="ThemeLabel" xml:space="preserve">
+        <value>Thème</value>
+    </data>
+    <data name="UpdateLabel" xml:space="preserve">
+        <value>Mettre à jour</value>
+    </data>
+    <data name="UpdatePromptTitle" xml:space="preserve">
+        <value>Mise à jour disponible</value>
+    </data>
+    <data name="ViewReleases" xml:space="preserve">
+        <value>Afficher les versions</value>
+    </data>
+    <data name="WidthPlaceholder" xml:space="preserve">
+        <value>Largeur</value>
+    </data>
+    <data name="AddSoundClipOutput" xml:space="preserve">
+        <value>Ajouter un périphérique de sortie</value>
+    </data>
+    <data name="RemoveSoundClipOutput" xml:space="preserve">
+        <value>Supprimer le périphérique de sortie</value>
+    </data>
+    <data name="VolumeLabel" xml:space="preserve">
+        <value>Volume</value>
+    </data>
+    <data name="LanguageLabel" xml:space="preserve">
+        <value>Langue</value>
+    </data>
+    <data name="GlobalOutputDefaults" xml:space="preserve">
+        <value>Paramètres de sortie globaux</value>
+    </data>
+    <data name="CreateClipInPlace" xml:space="preserve">
+        <value>Créer un nouveau clip audio ici</value>
+    </data>
+    <data name="CacheAudioExplanation" xml:space="preserve">
+        <value>Mettre en cache les fichiers audio nécessitant un rééchantillonnage afin d'accélérer la lecture, au détriment de la mémoire RAM</value>
+    </data>
+    <data name="CacheAudioLabel" xml:space="preserve">
+        <value>Mettre en cache l'audio rééchantillonné</value>
+    </data>
+    <data name="PreCacheAudioExplanation" xml:space="preserve">
+        <value>Mettre en cache tous les fichiers audio susceptibles de nécessiter un rééchantillonnage au démarrage de l'application</value>
+    </data>
+    <data name="PreCacheAudioLabel" xml:space="preserve">
+        <value>Mettre les fichiers en cache à l'avance, au démarrage</value>
+    </data>
+    <data name="ResamplingAudioTooltip" xml:space="preserve">
+        <value>Rééchantillonnage audio</value>
+    </data>
+    <data name="ClearCache" xml:space="preserve">
+        <value>Vider le cache audio pour libérer de la mémoire RAM</value>
+    </data>
+    <data name="AutoScaleTilesToWindowLabel" xml:space="preserve">
+        <value>Ajuster automatiquement la taille des cases pour qu'elles tiennent dans la fenêtre</value>
+    </data>
+    <data name="AutoScaleTilesToWindowTooltip" xml:space="preserve">
+        <value>Étirez les cases pour remplir l'espace disponible dans la fenêtre, ou définissez une taille de cases personnalisée</value>
+    </data>
+    <data name="CustomTheme" xml:space="preserve">
+        <value>Personnalisé</value>
+    </data>
+    <data name="DarkTheme" xml:space="preserve">
+        <value>Sombre</value>
+    </data>
+    <data name="InvalidThemeError" xml:space="preserve">
+        <value>La thème sélectionnée n’a pas été trouvé: {0}</value>
+    </data>
+    <data name="LightTheme" xml:space="preserve">
+        <value>Clair</value>
+    </data>
+    <data name="HotkeyCancelPlaceholder" xml:space="preserve">
+        <value>Appuyer sur Échap pour supprimer ce raccourci clavier</value>
+    </data>
+    <data name="FeatureUnavailable" xml:space="preserve">
+        <value>Cette fonctionnalité n'est pas encore disponible sur votre système d'exploitation</value>
+    </data>
+    <data name="AddClipToQueue" xml:space="preserve">
+        <value>Ajouter à la file d'attente</value>
+    </data>
+    <data name="Remove" xml:space="preserve">
+        <value>Supprimer</value>
+    </data>
+    <data name="ClearPositions" xml:space="preserve">
+        <value>Réinitialiser la taille et la position des fenêtres</value>
+    </data>
+    <data name="ClearPositionsTooltip" xml:space="preserve">
+        <value>Si une fenêtre est hors de portée, réinitialisez la taille et la position des fenêtres</value>
+    </data>
+    <data name="MissingOutputProfileString" xml:space="preserve">
+        <value>le profil de sortie audio {0} n’a pas été trouvé et ne peut pas être utilisé pour la lecture</value>
+    </data>
+    <data name="OutputProfileError" xml:space="preserve">
+        <value>Le profile de sortie audio {0} contient des erreurs:\\n{1}</value>
+    </data>
+    <data name="EditOutputProfileTitle" xml:space="preserve">
+        <value>Éditer le profil de sortie audio</value>
+    </data>
+    <data name="OutputProfileNameLabel" xml:space="preserve">
+        <value>Nom du profil de sortie audio</value>
+    </data>
+    <data name="OutputProfileLabel" xml:space="preserve">
+        <value>Profil de sortie audio</value>
+    </data>
+    <data name="EditOutputProfileTooltip" xml:space="preserve">
+        <value>Éditer le profil de sortie audio</value>
+    </data>
+    <data name="NewOutputProfileTooltip" xml:space="preserve">
+        <value>Créer un nouveau profil de sortie audio</value>
+    </data>
+    <data name="LoopClipLabel" xml:space="preserve">
+        <value>Répéter le clip audio</value>
+    </data>
+    <data name="LoopClipTooltip" xml:space="preserve">
+        <value> Répéter indéfiniment le clip audio</value>
+    </data>
+    <data name="CheckForUpdates" xml:space="preserve">
+        <value>Vérifier les mises à jour</value>
+    </data>
+    <data name="StopAudioOnRetrigger" xml:space="preserve">
+        <value>Arrêter le son en cas de déclenchement répété</value>
+    </data>
+    <data name="AccentColorLabel" xml:space="preserve">
+        <value>Couleur d'accent</value>
+    </data>
+    <data name="ResetThemeBaseTooltip" xml:space="preserve">
+        <value>Réinitialiser les paramètres du thème</value>
+    </data>
+    <data name="SecondaryColorLabel" xml:space="preserve">
+        <value>Couleur secondaire</value>
+    </data>
+    <data name="ThemeSettingsTitle" xml:space="preserve">
+        <value>Paramètres du thème</value>
+    </data>
+    <data name="WindowBackgroundColorLabel" xml:space="preserve">
+        <value>Couleur d'arrière-plan de la fenêtre</value>
+    </data>
+    <data name="WindowBackgroundOpacityLabel" xml:space="preserve">
+        <value>Opacité d'arrière-plan de la fenêtre</value>
+    </data>
+    <data name="OpenThemeSettingsButton" xml:space="preserve">
+        <value>Éditer la thème</value>
+    </data>
+    <data name="OutputSettingsFadeOutLabel" xml:space="preserve">
+        <value>Baisser progressivement le son(ms)</value>
+    </data>
+    <data name="OutputSettingsDeviceLabel" xml:space="preserve">
+        <value>Périphérique de sortie</value>
+    </data>
+    <data name="MacOSAccessibilityError" xml:space="preserve">
+        <value>Les raccourcis clavier nécessitent l'autorisation Accessibilité de macOS avant qu'Amplitude Soundboard puisse enregistrer ou déclencher des raccourcis clavier. Ouvrez Réglages Système > Confidentialité et sécurité > Accessibilité, autorizer Amplitude Soundboard, et redémarrez l'application.</value>
+    </data>
+    <data name="LinuxInputPermissionsError" xml:space="preserve">
+        <value>Les raccourcis clavier nécessitent l'autorisation pour lire les périphériques d'entrée sous Wayland. Ajoutez votre utilisateur au groupe input ou créez une règle udev autorisant l'accès à /dev/input, et redémarrez l'application.</value>
+    </data>
+    <data name="WaylandHotkeysPromptTitle" xml:space="preserve">
+        <value>Les raccourcis clavier sont indisponibles</value>
+    </data>
+    <data name="LinuxHotkeysDocsLinkButton" xml:space="preserve">
+        <value>Ouvrir la documentation de SharpHook</value>
+    </data>
+    <data name="LinuxDegradedModeExplanation" xml:space="preserve">
+        <value>Si vous préférez ne pas accorder ces autorisations, vous pouvez activer le mode d'entrée X11 dégradé ici ou dans les Paramètres généraux. Ce mode ne nécessite aucune autorisation, mais les raccourcis clavier ne seront capturés que lorsqu'une application X11 (XWayland) est active.</value>
+    </data>
+    <data name="LinuxDegradedModeButton" xml:space="preserve">
+        <value>Activer le mode X11 dégradé</value>
+    </data>
+    <data name="LinuxDegradedModeEnabled" xml:space="preserve">
+        <value>Le mode d'entrée X11 dégradé a été activé. Veuillez redémarrer Amplitude Soundboard pour que cette modification prenne effet.</value>
+    </data>
+    <data name="LinuxDegradedModeLabel" xml:space="preserve">
+        <value>Mode d'entrée X11 dégradé (Wayland)</value>
+    </data>
+    <data name="LinuxDegradedModeTooltip" xml:space="preserve">
+        <value>Sous Wayland, utiliser X11 (XWayland) pour enregister les raccourcis clavier, plutôt que le backend natif de Wayland. Ne nécessite pas de droits d'accès élevés, mais les raccourcis clavier ne fonctionnent que lorsqu'une fenêtre X11 est active. Prend effet après le redémarrage.</value>
+    </data>
+    <data name="HotkeysStartError" xml:space="preserve">
+        <value>Impossible d'activier les raccourcis clavier: {0}</value>
+    </data>
+    <data name="DefaultProfileCannotBeDeleted" xml:space="preserve">
+        <value>Le profil de sortie défaut est impossible de supprimer</value>
+    </data>
+</root>
