@@ -19,9 +19,13 @@
     along with AmplitudeSoundboard.  If not, see <https://www.gnu.org/licenses/>.
 */
 
+using Amplitude.Helpers;
 using Amplitude.Models;
 using Amplitude.ViewModels;
 using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Platform.Storage;
+using System.Linq;
 
 namespace Amplitude.Views
 {
@@ -31,6 +35,8 @@ namespace Amplitude.Views
         {
             InitializeComponent();
             this.grd_Control.PointerPressed += Control_PointerPressed;
+            this.grd_Control.AddHandler(DragDrop.DragOverEvent, Control_DragOver);
+            this.grd_Control.AddHandler(DragDrop.DropEvent, Control_Drop);
         }
 
         private void Control_PointerPressed(object? sender, Avalonia.Input.PointerPressedEventArgs e)
@@ -50,6 +56,37 @@ namespace Amplitude.Views
                 {
                     Model.AddAudioToQueue();
                 }
+            }
+        }
+
+        private void Control_DragOver(object? sender, DragEventArgs e)
+        {
+            e.DragEffects = e.DataTransfer.Contains(DataFormat.File) ? DragDropEffects.Copy : DragDropEffects.None;
+            e.Handled = true;
+        }
+
+        private void Control_Drop(object? sender, DragEventArgs e)
+        {
+            e.Handled = true;
+
+            SoundBoardGridItemViewModel? viewModel = (SoundBoardGridItemViewModel?)DataContext;
+            if (viewModel == null || !e.DataTransfer.Contains(DataFormat.File))
+            {
+                return;
+            }
+
+            string[] paths = e.DataTransfer.TryGetFiles()
+                ?.Select(f => f.TryGetLocalPath())
+                .Where(p => !string.IsNullOrEmpty(p))
+                .Select(p => p!)
+                .ToArray() ?? [];
+
+            // Prefer the first valid audio file of the selection, if one was dragged
+            string? audioFile = paths.FirstOrDefault(p => BrowseIO.ValidAudioFile(p, generateErrors: false)) ?? paths.FirstOrDefault();
+
+            if (!string.IsNullOrEmpty(audioFile))
+            {
+                viewModel.CreateClipFromDroppedAudioFile(audioFile);
             }
         }
     }

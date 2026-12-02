@@ -23,6 +23,7 @@ using Amplitude.Helpers;
 using Amplitude.Models;
 using Amplitude.Views;
 using Avalonia.Input;
+using System.IO;
 
 namespace Amplitude.ViewModels
 {
@@ -231,6 +232,27 @@ namespace Amplitude.ViewModels
         public void CreateClipInPlace()
         {
             WindowManager.OpenEditSoundClipWindow((row, col));
+        }
+
+        public void CreateClipFromDroppedAudioFile(string audioFilePath)
+        {
+            SoundClip clip = new()
+            {
+                Name = Path.GetFileNameWithoutExtension(audioFilePath),
+                AudioFilePath = audioFilePath,
+                OutputProfileId = OutputProfileManager.DEFAULT_OUTPUTPROFILE,
+            };
+
+            SoundClipManager.SaveClip(clip);
+
+            if (!string.IsNullOrEmpty(soundClipId))
+            {
+                Model.LoadBackgroundImage = false;
+            }
+
+            soundClipId = clip.Id;
+            ConfigManager.Config.GridSoundClipIds[row][col] = soundClipId;
+            ConfigManager.SaveAndOverwriteConfig(ConfigManager.Config);
         }
 
         private void Manager_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
