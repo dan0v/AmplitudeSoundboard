@@ -234,7 +234,7 @@ namespace Amplitude.ViewModels
             WindowManager.OpenEditSoundClipWindow((row, col));
         }
 
-        public void CreateClipFromDroppedAudioFile(string audioFilePath)
+        public void CreateClipFromDroppedAudioFile(string audioFilePath, string? imageFilePath = null)
         {
             SoundClip clip = new()
             {
@@ -242,6 +242,13 @@ namespace Amplitude.ViewModels
                 AudioFilePath = audioFilePath,
                 OutputProfileId = OutputProfileManager.DEFAULT_OUTPUTPROFILE,
             };
+
+            if (!string.IsNullOrEmpty(imageFilePath))
+            {
+                // If an image was dragged along with the audio, use it as the new clip's background image
+                clip.ImageFilePath = imageFilePath;
+                clip.LoadBackgroundImage = true;
+            }
 
             SoundClipManager.SaveClip(clip);
 
@@ -253,6 +260,16 @@ namespace Amplitude.ViewModels
             soundClipId = clip.Id;
             ConfigManager.Config.GridSoundClipIds[row][col] = soundClipId;
             ConfigManager.SaveAndOverwriteConfig(ConfigManager.Config);
+        }
+
+        public void SetBackgroundImageFromDroppedImageFile(string imageFilePath)
+        {
+            // Ensure the clip loads background images, in case it was not previously displayed on the grid
+            Model.LoadBackgroundImage = true;
+            Model.ImageFilePath = imageFilePath;
+
+            SoundClip toSave = Model.ShallowCopy();
+            SoundClipManager.SaveClip(toSave);
         }
 
         private void Manager_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)

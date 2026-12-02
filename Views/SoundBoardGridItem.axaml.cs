@@ -61,8 +61,29 @@ namespace Amplitude.Views
 
         private void Control_DragOver(object? sender, DragEventArgs e)
         {
-            e.DragEffects = e.DataTransfer.Contains(DataFormat.File) ? DragDropEffects.Copy : DragDropEffects.None;
+            // Disallow e.g. dropping a sound clip onto an occupied tile, or an image onto an unoccupied tile
+            e.DragEffects = DragDropEffects.None;
             e.Handled = true;
+
+            SoundBoardGridItemViewModel? viewModel = (SoundBoardGridItemViewModel?)DataContext;
+            if (viewModel == null || !e.DataTransfer.Contains(DataFormat.File))
+            {
+                return;
+            }
+
+            string[] paths = GetLocalPaths(e.DataTransfer);
+
+            if (paths.Length == 0)
+            {
+                // Some platforms do not expose the payload before the drop; assume it may be valid
+                e.DragEffects = DragDropEffects.Copy;
+                return;
+            }
+
+            if (CanDrop(viewModel, paths))
+            {
+                e.DragEffects = DragDropEffects.Copy;
+            }
         }
 
         private void Control_Drop(object? sender, DragEventArgs e)
@@ -75,19 +96,48 @@ namespace Amplitude.Views
                 return;
             }
 
-            string[] paths = e.DataTransfer.TryGetFiles()
+            string[] paths = GetLocalPaths(e.DataTransfer);
+
+            if (viewModel.SoundClipExists)
+            {
+                // A dropped image file sets the background image of the clip already bound to this tile
+                string? imageFile = paths.FirstOrDefault(p => BrowseIO.ValidImage(p, generateErrors: false));
+                if (!string.IsNullOrEmpty(imageFile))
+                {
+                    viewModel.SetBackgroundImageFromDroppedImageFile(imageFile);
+                }
+                return;
+            }
+
+            // Create a clip from the first valid audio file of the selection, if one was dragged
+            string? audioFile = paths.FirstOrDefault(p => BrowseIO.ValidAudioFile(p, generateErrors: false));
+            if (!string.IsNullOrEmpty(audioFile))
+            {
+                // If an image was dragged along with the audio, use it as the new clip's background image
+                string? imageFile = paths.FirstOrDefault(p => BrowseIO.ValidImage(p, generateErrors: false));
+                viewModel.CreateClipFromDroppedAudioFile(audioFile, imageFile);
+            }
+        }
+
+        private static bool CanDrop(SoundBoardGridItemViewModel viewModel, string[] paths)
+        {
+            if (viewModel.SoundClipExists)
+            {
+                // Only image files may be dropped onto an occupied tile, to set the clip's background image
+                return paths.Any(p => BrowseIO.ValidImage(p, generateErrors: false));
+            }
+
+            // Only audio files may be dropped onto an unoccupied tile, to create a new clip
+            return paths.Any(p => BrowseIO.ValidAudioFile(p, generateErrors: false));
+        }
+
+        private static string[] GetLocalPaths(IDataTransfer dataTransfer)
+        {
+            return dataTransfer.TryGetFiles()
                 ?.Select(f => f.TryGetLocalPath())
                 .Where(p => !string.IsNullOrEmpty(p))
                 .Select(p => p!)
                 .ToArray() ?? [];
-
-            // Prefer the first valid audio file of the selection, if one was dragged
-            string? audioFile = paths.FirstOrDefault(p => BrowseIO.ValidAudioFile(p, generateErrors: false)) ?? paths.FirstOrDefault();
-
-            if (!string.IsNullOrEmpty(audioFile))
-            {
-                viewModel.CreateClipFromDroppedAudioFile(audioFile);
-            }
         }
     }
 }
