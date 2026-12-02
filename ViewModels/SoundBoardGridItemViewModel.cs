@@ -23,6 +23,7 @@ using Amplitude.Helpers;
 using Amplitude.Models;
 using Amplitude.Views;
 using Avalonia.Input;
+using System.IO;
 
 namespace Amplitude.ViewModels
 {
@@ -231,6 +232,44 @@ namespace Amplitude.ViewModels
         public void CreateClipInPlace()
         {
             WindowManager.OpenEditSoundClipWindow((row, col));
+        }
+
+        public void CreateClipFromDroppedAudioFile(string audioFilePath, string? imageFilePath = null)
+        {
+            SoundClip clip = new()
+            {
+                Name = Path.GetFileNameWithoutExtension(audioFilePath),
+                AudioFilePath = audioFilePath,
+                OutputProfileId = OutputProfileManager.DEFAULT_OUTPUTPROFILE,
+            };
+
+            if (!string.IsNullOrEmpty(imageFilePath))
+            {
+                // If an image was dragged along with the audio, use it as the new clip's background image
+                clip.ImageFilePath = imageFilePath;
+                clip.LoadBackgroundImage = true;
+            }
+
+            SoundClipManager.SaveClip(clip);
+
+            if (!string.IsNullOrEmpty(soundClipId))
+            {
+                Model.LoadBackgroundImage = false;
+            }
+
+            soundClipId = clip.Id;
+            ConfigManager.Config.GridSoundClipIds[row][col] = soundClipId;
+            ConfigManager.SaveAndOverwriteConfig(ConfigManager.Config);
+        }
+
+        public void SetBackgroundImageFromDroppedImageFile(string imageFilePath)
+        {
+            // Ensure the clip loads background images, in case it was not previously displayed on the grid
+            Model.LoadBackgroundImage = true;
+            Model.ImageFilePath = imageFilePath;
+
+            SoundClip toSave = Model.ShallowCopy();
+            SoundClipManager.SaveClip(toSave);
         }
 
         private void Manager_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
