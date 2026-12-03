@@ -273,6 +273,9 @@
     <data name="StopAllAudioHotkeyLabel" xml:space="preserve">
         <value>Stop alle audio sneltoetsen</value>
     </data>
+    <data name="SwapTilesTooltip" xml:space="preserve">
+        <value>Tegels verwisselen</value>
+    </data>
     <data name="TestSound" xml:space="preserve">
         <value>Test audio</value>
     </data>
@@ -311,6 +314,12 @@
     </data>
     <data name="CreateClipInPlace" xml:space="preserve">
         <value>Maak hier een nieuwe fragment</value>
+    </data>
+    <data name="CreateSoundClipFromFileTooltip" xml:space="preserve">
+        <value>Maak een nieuw fragment van een bestand</value>
+    </data>
+    <data name="ReplaceImageTooltip" xml:space="preserve">
+        <value>Afbeelding vervangen</value>
     </data>
     <data name="CacheAudioExplanation" xml:space="preserve">
         <value>Cache-audio waarvoor resampling vereist is om het afspelen te versnellen ten koste van RAM</value>

@@ -60,6 +60,9 @@ namespace Amplitude.ViewModels
         private readonly int row = 0;
         private readonly int col = 0;
 
+        public int Row => row;
+        public int Column => col;
+
         public Cursor Cursor => SoundClipExists ? new Cursor(StandardCursorType.Hand) : new Cursor(StandardCursorType.Arrow);
 
         private bool _soundClipExists = false;
@@ -270,6 +273,39 @@ namespace Amplitude.ViewModels
 
             SoundClip toSave = Model.ShallowCopy();
             SoundClipManager.SaveClip(toSave);
+        }
+
+        /// <summary>
+        /// Swap the SoundClips bound to this grid cell and another grid cell
+        /// </summary>
+        /// <param name="sourceRow">Row of the other grid cell</param>
+        /// <param name="sourceCol">Column of the other grid cell</param>
+        public void SwapGridCells(int sourceRow, int sourceCol)
+        {
+            string?[][] gridSoundClipIds = ConfigManager.Config.GridSoundClipIds;
+
+            if (sourceRow == row && sourceCol == col)
+            {
+                // Swapping a cell with itself is a no-op
+                return;
+            }
+
+            if (sourceRow < 0 || sourceRow >= gridSoundClipIds.Length
+                || row < 0 || row >= gridSoundClipIds.Length
+                || gridSoundClipIds[sourceRow] == null || gridSoundClipIds[row] == null
+                || sourceCol < 0 || sourceCol >= gridSoundClipIds[sourceRow].Length
+                || col < 0 || col >= gridSoundClipIds[row].Length)
+            {
+                return;
+            }
+
+            string? sourceClipId = gridSoundClipIds[sourceRow][sourceCol];
+            string? targetClipId = gridSoundClipIds[row][col];
+
+            gridSoundClipIds[sourceRow][sourceCol] = targetClipId;
+            gridSoundClipIds[row][col] = sourceClipId;
+
+            ConfigManager.SaveAndOverwriteConfig(ConfigManager.Config);
         }
 
         private void Manager_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)

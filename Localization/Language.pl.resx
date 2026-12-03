@@ -276,6 +276,9 @@
     <data name="StopAllAudioHotkeyLabel" xml:space="preserve">
         <value>Skrót klawiszowy do zatrzymania odtwarzania</value>
     </data>
+    <data name="SwapTilesTooltip" xml:space="preserve">
+        <value>Zamień kafelki</value>
+    </data>
     <data name="TestSound" xml:space="preserve">
         <value>Przetestuj dźwięk</value>
     </data>
@@ -311,6 +314,12 @@
     </data>
     <data name="CreateClipInPlace" xml:space="preserve">
         <value>Utwórz nowy klip tutaj</value>
+    </data>
+    <data name="CreateSoundClipFromFileTooltip" xml:space="preserve">
+        <value>Utwórz nowy klip z pliku</value>
+    </data>
+    <data name="ReplaceImageTooltip" xml:space="preserve">
+        <value>Zamień obrazek</value>
     </data>
     <data name="CacheAudioExplanation" xml:space="preserve">
         <value>Zapamiętuje klipy po ich resamplingu aby przyspieszyć odtwarzanie kosztem większego zużycia pamięci</value>
