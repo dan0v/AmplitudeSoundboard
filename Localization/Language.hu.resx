@@ -276,6 +276,9 @@
     <data name="StopAllAudioHotkeyLabel" xml:space="preserve">
         <value>Minden hang megszüntetése gyorsbillentyűvel</value>
     </data>
+    <data name="SwapTilesTooltip" xml:space="preserve">
+        <value>Cellák cseréje</value>
+    </data>
     <data name="TestSound" xml:space="preserve">
         <value>Hang próba</value>
     </data>
@@ -311,6 +314,12 @@
     </data>
     <data name="CreateClipInPlace" xml:space="preserve">
         <value>Új klip létrehozása helyben</value>
+    </data>
+    <data name="CreateSoundClipFromFileTooltip" xml:space="preserve">
+        <value>Új klip létrehozása fájlból</value>
+    </data>
+    <data name="ReplaceImageTooltip" xml:space="preserve">
+        <value>Kép cseréje</value>
     </data>
     <data name="CacheAudioExplanation" xml:space="preserve">
         <value>Hangok gyorsítótárba helyezése lejátszás gyorsítása miatt, RAM költséggel</value>

@@ -276,6 +276,9 @@
     <data name="StopAllAudioHotkeyLabel" xml:space="preserve">
         <value>停止全部音频热键</value>
     </data>
+    <data name="SwapTilesTooltip" xml:space="preserve">
+        <value>交换磁贴</value>
+    </data>
     <data name="TestSound" xml:space="preserve">
         <value>测试音频</value>
     </data>
@@ -311,6 +314,12 @@
     </data>
     <data name="CreateClipInPlace" xml:space="preserve">
         <value>在此新建片段</value>
+    </data>
+    <data name="CreateSoundClipFromFileTooltip" xml:space="preserve">
+        <value>从文件新建片段</value>
+    </data>
+    <data name="ReplaceImageTooltip" xml:space="preserve">
+        <value>替换图片</value>
     </data>
     <data name="CacheAudioExplanation" xml:space="preserve">
         <value>缓存需要重采样的音频以加快播放速度（消耗内存）</value>
