@@ -276,6 +276,9 @@
     <data name="StopAllAudioHotkeyLabel" xml:space="preserve">
         <value>Stop all audio hotkey</value>
     </data>
+    <data name="SwapTilesTooltip" xml:space="preserve">
+        <value>Swap tiles</value>
+    </data>
     <data name="TestSound" xml:space="preserve">
         <value>Test audio</value>
     </data>
@@ -311,6 +314,12 @@
     </data>
     <data name="CreateClipInPlace" xml:space="preserve">
         <value>Create new clip here</value>
+    </data>
+    <data name="CreateSoundClipFromFileTooltip" xml:space="preserve">
+        <value>Create new SoundClip from file</value>
+    </data>
+    <data name="ReplaceImageTooltip" xml:space="preserve">
+        <value>Replace image</value>
     </data>
     <data name="CacheAudioExplanation" xml:space="preserve">
         <value>Cache audio which requires resampling to speed up playback at the cost of RAM</value>

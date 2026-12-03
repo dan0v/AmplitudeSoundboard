@@ -275,6 +275,15 @@ namespace Amplitude.Localization {
                 return ResourceManager.GetString("CreateClipInPlace", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Create new SoundClip from file.
+        /// </summary>
+        internal static string CreateSoundClipFromFileTooltip {
+            get {
+                return ResourceManager.GetString("CreateSoundClipFromFileTooltip", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Custom.
@@ -761,6 +770,15 @@ namespace Amplitude.Localization {
                 return ResourceManager.GetString("RemoveSoundClipOutput", resourceCulture);
             }
         }
+
+        /// <summary>
+        ///   Looks up a localized string similar to Replace image.
+        /// </summary>
+        internal static string ReplaceImageTooltip {
+            get {
+                return ResourceManager.GetString("ReplaceImageTooltip", resourceCulture);
+            }
+        }
         
         /// <summary>
         ///   Looks up a localized string similar to Resampling audio.
@@ -876,6 +894,15 @@ namespace Amplitude.Localization {
         internal static string StopAudioOnRetrigger {
             get {
                 return ResourceManager.GetString("StopAudioOnRetrigger", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Looks up a localized string similar to Swap tiles.
+        /// </summary>
+        internal static string SwapTilesTooltip {
+            get {
+                return ResourceManager.GetString("SwapTilesTooltip", resourceCulture);
             }
         }
         

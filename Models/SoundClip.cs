@@ -20,7 +20,6 @@
 */
 
 using Amplitude.Helpers;
-using Avalonia;
 using Avalonia.Media.Imaging;
 using Avalonia.Threading;
 using Splat;
@@ -248,16 +247,11 @@ namespace Amplitude.Models
                     }
                 }
 
-                var newImage = new Bitmap(_imageFilePath);
-                double imageWidth = newImage.PixelSize.Width;
-                double imageHeight = newImage.PixelSize.Height;
-
-                double scaleFactor = intendedWidth > intendedHeight ? imageWidth / intendedWidth : imageHeight / intendedHeight;
-                scaleFactor /= Locator.Current.GetService<WindowManager>()!.DesktopScaling;
                 try
                 {
-                    _backgroundImage = newImage.CreateScaledBitmap(new PixelSize((int)(imageWidth / scaleFactor), (int)(imageHeight / scaleFactor)), BitmapInterpolationMode.HighQuality);
-                    newImage.Dispose();
+                    // Scales the image to the tile, upright according to the EXIF orientation of the file
+                    _backgroundImage = ImageOrientation.LoadScaledBitmap(_imageFilePath, intendedWidth, intendedHeight,
+                        Locator.Current.GetService<WindowManager>()!.DesktopScaling);
                 }
                 catch (Exception e)
                 {
