@@ -40,12 +40,12 @@ namespace Amplitude.Views
     public partial class SoundBoardGridItem : UserControl
     {
         // How long the left mouse button must be held down on a tile before it can be dragged within the grid
-        private const int TileDragHoldDelayMs = 200;
+        private const int TILE_DRAG_HOLD_DELAY_MS = 200;
 
         // Wiggle feedback while a tile drag is in progress
-        private const double WiggleAngle = 2.0;
-        private const int WiggleCycleMs = 500;
-        private const int WiggleTimerIntervalMs = 30;
+        private const double WIGGLE_ANGLE = 1.0;
+        private const int WIGGLE_CYCLE_MS = 250;
+        private const int WIGGLE_TIMER_INTERVAL_MS = 15;
 
         // Tile currently hovered by the tile drag in progress, if any
         private static SoundBoardGridItem? _activeTileDragTarget;
@@ -102,7 +102,7 @@ namespace Amplitude.Views
             _leftButtonPressed = true;
 
             int pressToken = ++_pressToken;
-            await Task.Delay(TileDragHoldDelayMs);
+            await Task.Delay(TILE_DRAG_HOLD_DELAY_MS);
 
             // The button was released before the hold delay elapsed, or a newer press was started
             if (pressToken != _pressToken || !_leftButtonPressed || _tileDragInProgress)
@@ -353,11 +353,11 @@ namespace Amplitude.Views
             this.brd_Tile.RenderTransformOrigin = new RelativePoint(0.5, 0.5, RelativeUnit.Relative);
             this.brd_Tile.RenderTransform = _wiggleRotate;
 
-            _wiggleTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(WiggleTimerIntervalMs) };
+            _wiggleTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(WIGGLE_TIMER_INTERVAL_MS) };
             _wiggleTimer.Tick += (_, _) =>
             {
                 double elapsedMs = Environment.TickCount64 - _wiggleStartMs;
-                _wiggleRotate.Angle = WiggleAngle * Math.Sin(2 * Math.PI * elapsedMs / WiggleCycleMs);
+                _wiggleRotate.Angle = WIGGLE_ANGLE * Math.Sin(2 * Math.PI * elapsedMs / WIGGLE_CYCLE_MS);
             };
             _wiggleTimer.Start();
         }
