@@ -181,6 +181,20 @@ namespace Amplitude.Models
             }
         }
 
+        private bool _ignoreRepeatedClipTriggers = false;
+        public bool IgnoreRepeatedClipTriggers
+        {
+            get => _ignoreRepeatedClipTriggers;
+            set
+            {
+                if (value != _ignoreRepeatedClipTriggers)
+                {
+                    _ignoreRepeatedClipTriggers = value;
+                    OnPropertyChanged();
+                }
+            }
+        }
+
         private bool _degradedX11InputMode = false;
         public bool DegradedX11InputMode
         {

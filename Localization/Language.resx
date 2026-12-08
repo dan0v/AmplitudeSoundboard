@@ -468,4 +468,25 @@
     <data name="DefaultProfileCannotBeDeleted" xml:space="preserve">
         <value>The default Output Profile cannot be deleted</value>
     </data>
+  <data name="IgnoreRepeatedClipTriggers" xml:space="preserve">
+    <value>Ignore presses while the same clip is playing or queued</value>
+  </data>
+  <data name="IgnoreRepeatedClipTriggersTooltip" xml:space="preserve">
+    <value>Let the current clip finish without starting another copy. Stop audio when retriggered takes priority. The Stop button and hotkey still work.</value>
+  </data>
+  <data name="ClipRepeatTriggerLabel" xml:space="preserve">
+    <value>Repeated presses</value>
+  </data>
+  <data name="ClipRepeatTriggerTooltip" xml:space="preserve">
+    <value>Use the global setting or choose a behavior for this clip. Stop audio when retriggered still takes priority.</value>
+  </data>
+  <data name="UseGlobalRepeatSetting" xml:space="preserve">
+    <value>Use global setting</value>
+  </data>
+  <data name="IgnoreClipRepeatPresses" xml:space="preserve">
+    <value>Ignore while playing or queued</value>
+  </data>
+  <data name="AllowClipRepeatPresses" xml:space="preserve">
+    <value>Allow another copy to play</value>
+  </data>
 </root>

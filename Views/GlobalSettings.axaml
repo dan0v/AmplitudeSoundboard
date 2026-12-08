@@ -167,6 +167,17 @@
             </Grid>
           </Border>
 
+          <!--Ignore repeated clip triggers-->
+          <Border BorderThickness="2" CornerRadius="5" Margin="5" Padding="5">
+            <Border.BorderBrush>
+              <SolidColorBrush Color="{Binding ThemeManager.Theme.BorderColor}"/>
+            </Border.BorderBrush>
+            <Grid ColumnDefinitions="*,Auto" ToolTip.Tip="{i18n:Localize IgnoreRepeatedClipTriggersTooltip}">
+              <TextBlock Grid.Column="0" VerticalAlignment="Center" Margin="5,0,5,0" TextWrapping="Wrap" Text="{i18n:Localize IgnoreRepeatedClipTriggers}" />
+              <CheckBox Grid.Column="1" Margin="5,0,5,0" VerticalAlignment="Center" IsChecked="{Binding Model.IgnoreRepeatedClipTriggers}" IsEnabled="{Binding !Model.StopAudioOnRepeatTrigger}" Cursor="Hand"/>
+            </Grid>
+          </Border>
+
           <!--Check for updates-->
           <Border BorderThickness="2" CornerRadius="5" Margin="5" Padding="5">
             <Border.BorderBrush>

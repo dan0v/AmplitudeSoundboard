@@ -210,10 +210,18 @@ namespace Amplitude.Helpers
         public void Play(SoundClip source, bool fromQueue = false)
         {
             var tempId = source.Id ?? source.AudioFilePath;
-            if (!fromQueue && ConfigManager.Config.StopAudioOnRepeatTrigger && ClipPlayingOrQueued(tempId))
+            if (!fromQueue && ClipPlayingOrQueued(tempId))
             {
-                StopAndRemoveFromQueue(tempId);
-                return;
+                // Preserve the existing repeat-to-stop option when both are set.
+                if (ConfigManager.Config.StopAudioOnRepeatTrigger)
+                {
+                    StopAndRemoveFromQueue(tempId);
+                    return;
+                }
+                if (source.IgnoreRepeatedClipTriggers ?? ConfigManager.Config.IgnoreRepeatedClipTriggers)
+                {
+                    return;
+                }
             }
 
             if (!BrowseIO.ValidAudioFile(source.AudioFilePath, true, source))
