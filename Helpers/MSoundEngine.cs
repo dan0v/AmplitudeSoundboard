@@ -22,7 +22,6 @@
 using Amplitude.Models;
 using Amplitude.ViewModels;
 using ManagedBass;
-using ManagedBass.Mix;
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
@@ -53,7 +52,6 @@ namespace Amplitude.Helpers
 
 
         private const long TIMER_MS = 100;
-        private const long TIMER_SLACK = 50;
         private readonly Timer timer = new(TIMER_MS)
         {
             AutoReset = true,
@@ -63,21 +61,32 @@ namespace Amplitude.Helpers
         {
             foreach (var track in CurrentlyPlaying.ToArray())
             {
-                track.CurrentPos += TIMER_MS * 0.001d;
-
-                if (track.LoopClip)
+                // Timer ticks are shared by all clips and need not coincide with
+                // their start times. Read the actual playback position instead
+                // of estimating elapsed audio from the number of ticks.
+                var position = Bass.ChannelGetPosition(track.BassStreamId);
+                if (position >= 0)
                 {
-                    if (track.ProgressPct == 1)
+                    track.CurrentPos = Bass.ChannelBytes2Seconds(track.BassStreamId, position);
+                }
+
+                if (Bass.ChannelIsActive(track.BassStreamId) == PlaybackState.Stopped)
+                {
+                    if (track.LoopClip)
                     {
                         track.CurrentPos = 0;
                         Bass.ChannelPlay(track.BassStreamId, true);
                     }
+                    else
+                    {
+                        // Only release a naturally ending clip after BASS has
+                        // finished playing it, including its playback buffer.
+                        StopPlaying(track.BassStreamId, 0, 0);
+                    }
                 }
-                // might be off by 50ms, but oh well
-                else if (track.CurrentPos + (TIMER_SLACK * 0.001d) >= track.Length - (track.FadeOutMilis * 0.001d))
+                else if (!track.LoopClip && track.FadeOutMilis > 0
+                    && track.RemainingMilis <= track.FadeOutMilis)
                 {
-                    var timeRemainingMilis = 1000 * (track.Length - track.CurrentPos - (TIMER_SLACK * 0.001d));
-                    var fadeOutDuration = timeRemainingMilis < track.FadeOutMilis ? timeRemainingMilis : track.FadeOutMilis;
                     StopPlaying(track.BassStreamId, track.RemainingMilis, track.FadeOutMilis);
                 }
             }
@@ -248,14 +257,15 @@ namespace Amplitude.Helpers
                 if (Bass.Init(devId.Value, SAMPLE_RATE) || Bass.LastError == Errors.Already)
                 {
                     Bass.CurrentDevice = devId.Value;
-                    int mixer = BassMix.CreateMixerStream(SAMPLE_RATE, 2, BassFlags.Default);
                     int stream = Bass.CreateStream(fileName);
 
                     Bass.ChannelSetAttribute(stream, ChannelAttribute.Volume, vol);
-                    BassMix.MixerAddChannel(mixer, stream, BassFlags.AutoFree | BassFlags.MixerChanDownMix);
-                    Bass.ChannelPlay(mixer);
 
-                    if (stream != 0)
+                    // Ordinary streams already mix in BASS; each playback owns
+                    // a single stream that can be stopped and freed directly.
+                    bool started = stream != 0 && Bass.ChannelPlay(stream, false);
+
+                    if (started)
                     {
                         // Track active streams so they can be stopped
                         try
@@ -272,19 +282,22 @@ namespace Amplitude.Helpers
                                 fadeOutMilis
                                 );
 
+                            // A timer tick must not see a not-yet-started stream
+                            // as a naturally completed one.
                             lock (currentlyPlayingLock)
                             {
                                 CurrentlyPlaying.Add(track);
                             }
-                            Bass.ChannelPlay(stream, false);
                         }
                         catch (Exception)
                         {
+                            Bass.StreamFree(stream);
                             WindowManager.ShowErrorString(string.Format(Localization.Localizer.Instance["FileBadFormatString"], fileName));
                         }
                     }
                     else
                     {
+                        if (stream != 0) Bass.StreamFree(stream);
                         streamError = true;
                     }
                 }
@@ -335,6 +348,10 @@ namespace Amplitude.Helpers
         {
             if (fadeOutMilis == 0 || stopped)
             {
+                lock (streamsToFreeLock)
+                {
+                    _streamsToFree.Remove(handle);
+                }
                 Bass.StreamFree(handle);
                 lock (currentlyPlayingLock)
                 {
@@ -347,9 +364,17 @@ namespace Amplitude.Helpers
             }
             else
             {
-                int remainingFadeOut = (int)(remainingMilis < fadeOutMilis ? remainingMilis : fadeOutMilis);
-                Bass.ChannelSlideAttribute(handle, ChannelAttribute.Volume, 0, remainingFadeOut);
-                _streamsToFree.Add(handle, new StreamToFree(handle, DateTimeOffset.Now.ToUnixTimeMilliseconds() + remainingFadeOut));
+                lock (streamsToFreeLock)
+                {
+                    // Repeated timer ticks must not restart the same fade.
+                    if (_streamsToFree.ContainsKey(handle))
+                    {
+                        return;
+                    }
+                    int remainingFadeOut = (int)(remainingMilis < fadeOutMilis ? remainingMilis : fadeOutMilis);
+                    Bass.ChannelSlideAttribute(handle, ChannelAttribute.Volume, 0, remainingFadeOut);
+                    _streamsToFree.Add(handle, new StreamToFree(handle, DateTimeOffset.Now.ToUnixTimeMilliseconds() + remainingFadeOut));
+                }
             }
         }
 
